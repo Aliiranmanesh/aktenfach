@@ -1,13 +1,12 @@
 # Aktenfach
 
-Kleines Übungsprojekt mit Django: gescannte Dokumente hochladen und über Name oder nationale ID wiederfinden.
+Kleine Webanwendung mit Django, um gescannte Dokumente abzulegen und wiederzufinden.
 
-## Funktionen
-
-- Anmeldung, Dateien sind nur nach dem Login sichtbar
+- Login und geschützte Dateien
 - Upload von PDF, JPG und PNG
-- Suche, auch mit persischen und arabischen Ziffern
-- Ablageort des Originals auf Papier
+- Suche nach Name oder nationaler ID
+- Ablageort des Originals
+- Löschen von Dokumenten
 
 ## Start
 
@@ -20,8 +19,4 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Tests: `python manage.py test`
-
-## Hinweis
-
-Ein großer Teil des Codes ist mit Hilfe von KI entstanden. Ich nutze das Projekt, um Django besser zu lernen, und entwickle es Schritt für Schritt weiter. Es ist nicht für echte Dokumente gedacht.
+Übungsprojekt, mit Hilfe von KI entstanden. Nicht für echte Dokumente gedacht.
