@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>Aktenfach</title>
+</head>
+<body>
+  <h1>بایگانی مدارک</h1>
+  <ul>
+    {% for doc in documents %}
+      <li>{{ doc.name }} | {{ doc.title }} | {{ doc.national_id }}</li>
+    {% empty %}
+      <li>هنوز مدرکی ثبت نشده.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
