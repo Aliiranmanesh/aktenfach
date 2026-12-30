@@ -39,3 +39,12 @@ button {
 .errorlist {
   color: #b00020;
 }
+
+.delete {
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.delete button {
+  background: #b00020;
+}

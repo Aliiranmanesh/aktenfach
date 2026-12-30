@@ -2,6 +2,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Q
 from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import DocumentForm
 from .models import Document, normalize
@@ -28,3 +29,12 @@ def home(request):
 def open_file(request, name):
     document = get_object_or_404(Document, file=name)
     return FileResponse(document.file.open("rb"))
+
+
+@login_required
+@require_POST
+def delete_document(request, pk):
+    document = get_object_or_404(Document, pk=pk)
+    document.file.delete(save=False)
+    document.delete()
+    return redirect("home")

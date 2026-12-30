@@ -41,3 +41,12 @@ class ArchiveTest(TestCase):
         self.client.logout()
         self.assertEqual(self.client.get("/").status_code, 302)
         self.assertEqual(self.client.get(url).status_code, 302)
+
+    def test_delete(self):
+        self.upload()
+        document = Document.objects.get()
+        url = f"/delete/{document.pk}/"
+        self.assertEqual(self.client.get(url).status_code, 405)
+        self.client.post(url)
+        self.assertEqual(Document.objects.count(), 0)
+        self.assertFalse(document.file.storage.exists(document.file.name))

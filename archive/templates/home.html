@@ -29,7 +29,12 @@
 
   <ul>
     {% for doc in documents %}
-      <li><a href="{{ doc.file.url }}">{{ doc.name }}</a> | {{ doc.title }} | {{ doc.national_id }}{% if doc.location %} | {{ doc.location }}{% endif %}</li>
+      <li><a href="{{ doc.file.url }}">{{ doc.name }}</a> | {{ doc.title }} | {{ doc.national_id }}{% if doc.location %} | {{ doc.location }}{% endif %}
+        <form class="delete" method="post" action="{% url 'delete_document' doc.pk %}" onsubmit="return confirm('این مدرک برای همیشه حذف شود؟')">
+          {% csrf_token %}
+          <button>حذف</button>
+        </form>
+      </li>
     {% empty %}
       <li>مدرکی پیدا نشد.</li>
     {% endfor %}
