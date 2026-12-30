@@ -6,16 +6,30 @@
 </head>
 <body>
   <h1>بایگانی مدارک</h1>
-    <form method="post" enctype="multipart/form-data">
+
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+    <button>خروج</button>
+  </form>
+
+  <h2>مدرک جدید</h2>
+  <form method="post" enctype="multipart/form-data">
     {% csrf_token %}
     {{ form.as_p }}
     <button>ذخیره</button>
   </form>
+
+  <h2>مدارک</h2>
+  <form>
+    <input type="search" name="q" value="{{ query }}" placeholder="نام یا کد ملی">
+    <button>جست‌وجو</button>
+  </form>
+
   <ul>
     {% for doc in documents %}
-      <li>{{ doc.name }} | {{ doc.title }} | {{ doc.national_id }}</li>
+      <li><a href="{{ doc.file.url }}">{{ doc.name }}</a> | {{ doc.title }} | {{ doc.national_id }}</li>
     {% empty %}
-      <li>هنوز مدرکی ثبت نشده.</li>
+      <li>مدرکی پیدا نشد.</li>
     {% endfor %}
   </ul>
 </body>
