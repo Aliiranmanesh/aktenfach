@@ -6,4 +6,4 @@ from .models import Document
 class DocumentForm(forms.ModelForm):
     class Meta:
         model = Document
-        fields = ["name", "national_id", "title", "file"]
+        fields = ["name", "national_id", "title", "location", "file"]

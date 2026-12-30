@@ -1,8 +1,10 @@
-<!doctype html>
+{% load static %}<!doctype html>
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
   <title>Aktenfach</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'style.css' %}">
 </head>
 <body>
   <h1>بایگانی مدارک</h1>
@@ -27,7 +29,7 @@
 
   <ul>
     {% for doc in documents %}
-      <li><a href="{{ doc.file.url }}">{{ doc.name }}</a> | {{ doc.title }} | {{ doc.national_id }}</li>
+      <li><a href="{{ doc.file.url }}">{{ doc.name }}</a> | {{ doc.title }} | {{ doc.national_id }}{% if doc.location %} | {{ doc.location }}{% endif %}</li>
     {% empty %}
       <li>مدرکی پیدا نشد.</li>
     {% endfor %}
